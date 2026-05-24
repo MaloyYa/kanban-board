@@ -1,0 +1,157 @@
+{
+  // === ПОЛЬЗОВАТЕЛИ ===
+  // Используем для авторизации (эмуляция) и отображения автора задачи
+  users: [
+    {
+      id: 1,
+      name: "Алексей Иванов",
+      email: "alex@example.com",
+      avatar: "https://i.pravatar.cc/150?u=1",
+      role: "admin",
+    },
+    {
+      id: 2,
+      name: "Мария Петрова",
+      email: "maria@example.com",
+      avatar: "https://i.pravatar.cc/150?u=2",
+      role: "user",
+    },
+    {
+      id: 3,
+      name: "Джон Доу",
+      email: "john@example.com",
+      avatar: "https://i.pravatar.cc/150?u=3",
+      role: "user",
+    },
+  ],
+
+  // === ПРОЕКТЫ ===
+  // Группировка задач
+  projects: [
+    {
+      id: 101,
+      title: "Разработка сайта компании",
+      description: "Полный редизайн корпоративного портала",
+      status: "active", // active, completed, archived
+      ownerId: 1, // Ссылка на пользователя
+      createdAt: "2026-05-01T10:00:00Z",
+    },
+    {
+      id: 102,
+      title: "Мобильное приложение iOS",
+      description: "Разработка MVP для стартапа",
+      status: "active",
+      ownerId: 2,
+      createdAt: "2026-05-10T14:30:00Z",
+    },
+    {
+      id: 103,
+      title: "Легаси рефакторинг",
+      description: "Перенос старого кода на новый стек",
+      status: "archived",
+      ownerId: 1,
+      createdAt: "2026-04-15T09:00:00Z",
+    },
+  ],
+
+  // === ЗАДАЧИ (TASKS) ===
+  // Основная сущность. Содержит связи с проектом, исполнителем и тегами
+  tasks: [
+    {
+      id: 1001,
+      title: "Настроить CI/CD пайплайн",
+      description: "Настроить GitHub Actions для автоматического деплоя",
+      status: "in-progress", // todo, in-progress, review, done
+      priority: "high", // low, medium, high, critical
+      projectId: 101, // Ссылка на проект
+      assigneeId: 1, // Кто выполняет (ссылка на пользователя)
+      tagIds: [1, 3], // Ссылки на теги (many-to-many эмуляция)
+      dueDate: "2026-05-30T18:00:00Z",
+      createdAt: "2026-05-20T11:00:00Z",
+    },
+    {
+      id: 1002,
+      title: "Верстка главной страницы",
+      description: "Сверстать хедер, футер и hero-секцию по макету Figma",
+      status: "todo",
+      priority: "medium",
+      projectId: 101,
+      assigneeId: 2,
+      tagIds: [2, 4],
+      dueDate: "2026-06-01T18:00:00Z",
+      createdAt: "2026-05-21T09:30:00Z",
+    },
+    {
+      id: 1003,
+      title: "Исправить баг с авторизацией",
+      description: "Пользователи не могут выйти из аккаунта на iOS 15",
+      status: "review",
+      priority: "critical",
+      projectId: 102,
+      assigneeId: 3,
+      tagIds: [1, 5],
+      dueDate: "2026-05-25T12:00:00Z",
+      createdAt: "2026-05-22T16:45:00Z",
+    },
+    {
+      id: 1004,
+      title: "Написать документацию API",
+      description: "Описать все эндпоинты в Swagger",
+      status: "done",
+      priority: "low",
+      projectId: 101,
+      assigneeId: 1,
+      tagIds: [3],
+      dueDate: "2026-05-20T18:00:00Z",
+      createdAt: "2026-05-18T10:00:00Z",
+    },
+    {
+      id: 1005,
+      title: "Дизайн иконок",
+      description: "Отрисовать набор иконок для навигации",
+      status: "todo",
+      priority: "medium",
+      projectId: 102,
+      assigneeId: null, // Пока никто не назначен
+      tagIds: [4],
+      dueDate: "2026-06-10T18:00:00Z",
+      createdAt: "2026-05-23T14:00:00Z",
+    },
+  ],
+
+  // === ТЕГИ ===
+  // Для фильтрации задач
+  tags: [
+    { id: 1, name: "Backend", color: "#FF5733" },
+    { id: 2, name: "Frontend", color: "#33FF57" },
+    { id: 3, name: "DevOps", color: "#3357FF" },
+    { id: 4, name: "Design", color: "#F333FF" },
+    { id: 5, name: "Bug", color: "#FF33A8" },
+  ],
+
+  // === КОММЕНТАРИИ ===
+  // Вложенная сущность для задач
+  comments: [
+    {
+      id: 5001,
+      taskId: 1001,
+      userId: 2,
+      text: "Алексей, не забудь добавить тесты для пайплайна.",
+      createdAt: "2026-05-20T12:00:00Z",
+    },
+    {
+      id: 5002,
+      taskId: 1001,
+      userId: 1,
+      text: "Принято, сделаю сегодня вечером.",
+      createdAt: "2026-05-20T12:05:00Z",
+    },
+    {
+      id: 5003,
+      taskId: 1003,
+      userId: 3,
+      text: "Кажется, я нашел причину. Это проблема с куками.",
+      createdAt: "2026-05-23T10:00:00Z",
+    },
+  ],
+}
