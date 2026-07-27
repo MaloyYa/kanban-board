@@ -1,7 +1,14 @@
 import { apiClient, type Task } from "./apiClient";
 
-export const getAllTasks = async () => {
-  const { data } = await apiClient.get<Task[]>("tasks");
+export const getAllTasks = async (searchQuery?: string) => {
+  let url = "/tasks?";
+
+  if (searchQuery && searchQuery.trim()) {
+    url += `title:contains=${searchQuery}`;
+  }
+
+  const { data } = await apiClient.get<Task[]>(url);
+
   return data;
 };
 export const getTaskById = async ({ id }: Pick<Task, "id">) => {

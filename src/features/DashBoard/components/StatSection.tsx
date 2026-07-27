@@ -1,4 +1,4 @@
-import type { Task } from "@/core/apiClient";
+import type { Task } from "@/core/api/apiClient";
 import { StatCard } from "./StatCard";
 type StatSectionType = {
   tasks: Task[];
@@ -13,15 +13,9 @@ export const StatSection = ({ tasks }: StatSectionType) => {
   const creticalTasks: Task[] = tasks.filter(
     (task) => task.priority == "critical",
   );
-  if (!tasks.length) {
-    return (
-      <section>
-        <p>Don't have tasks</p>
-      </section>
-    );
-  }
+
   return (
-    <section className="grid grid-cols-1 gap-4 px-2 md:grid-cols-2 md:px-6 lg:grid-cols-4 lg:px-10">
+    <section className="mb-10 grid grid-cols-1 gap-4 px-2 md:grid-cols-2 md:px-6 lg:grid-cols-4 lg:px-10">
       <StatCard statCount={tasks.length} title="Total tasks" />
       <StatCard
         statCount={inProgressTasks.length}

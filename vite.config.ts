@@ -21,6 +21,7 @@ export default defineConfig({
       "@/providers": path.resolve(__dirname, "./src/providers"),
       "@/pages": path.resolve(__dirname, "./src/pages"),
       "@/lib/utiles": path.resolve(__dirname, "./src/lib/utils"),
+      "@/shared": path.resolve(__dirname, "./src/shared"),
     },
   },
 });

@@ -1,17 +1,27 @@
-// import { useDebounce } from "@/hooks/useDebounce";
-import { useState } from "react";
+import { useQueryStore } from "@/core/stores/queryStore";
+import { useDebounce } from "@/hooks/useDebounce";
+import { useEffect } from "react";
 
-export const Search = () => {
-  const [query, setQuery] = useState<string>("");
+type SearchProps = {
+  value: string;
+  setValue: (value: string) => void;
+};
+export const Search = ({ value, setValue }: SearchProps) => {
+  const { setQuery } = useQueryStore();
 
-  //   const debouncedQuery = useDebounce(query, 400);
+  const debouncedValue = useDebounce(value, 400);
+
+  useEffect(() => {
+    setQuery(debouncedValue);
+  }, [debouncedValue, setQuery]);
 
   return (
-    <div className="flex max-h-5 items-center gap-2 rounded-full border-2 p-3.5">
+    <div className="flex max-h-5 max-w-60 min-w-0 items-center gap-2 rounded-full border-2 p-3.5 md:max-w-full">
       <input
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        className="font-light text-black focus:border-0 focus:outline-0 dark:text-white"
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        placeholder="Search..."
+        className="w-full min-w-0 font-light text-black placeholder:text-gray-300 focus:border-0 focus:outline-0 dark:text-white"
       />
 
       <svg

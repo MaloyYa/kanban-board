@@ -1,5 +1,5 @@
-import type { Task } from "@/core/apiClient";
-import { useTags } from "../hooks/useTags";
+import type { Task } from "@/core/api/apiClient";
+import { useTags } from "../../../hooks/useTags";
 import { motion } from "motion/react";
 import { useNavigate } from "react-router";
 
@@ -17,7 +17,7 @@ export const TaskCard = (task: Task) => {
       onClick={() => navigate(`/tasks/${task.id}`)}
     >
       <div className="flex justify-between">
-        <h4>{task.title}</h4>
+        <h4 className="text-xl font-semibold">{task.title}</h4>
         <p>[{task.priority[0].toUpperCase().concat(task.priority.slice(1))}]</p>
       </div>
 

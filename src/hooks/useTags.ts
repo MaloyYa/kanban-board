@@ -1,4 +1,4 @@
-import { getAllTags } from "@/core/tagsApi";
+import { getAllTags } from "@/core/api/tagsApi";
 import { useQuery } from "@tanstack/react-query";
 
 export const useTags = () => {
