@@ -30,7 +30,7 @@ export const Header = () => {
         >
           {({ isActive }) => (
             <span className={cn(isActive && "text-blue-500", "font-semibold")}>
-              Dashboard
+              Дашборд
             </span>
           )}
         </NavLink>
@@ -42,7 +42,7 @@ export const Header = () => {
         >
           {({ isActive }) => (
             <span className={cn(isActive && "text-blue-500", "font-semibold")}>
-              Projects
+              Проекты
             </span>
           )}
         </NavLink>

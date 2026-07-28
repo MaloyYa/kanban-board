@@ -1,36 +1,126 @@
+import type { Project } from "@/core/api/apiClient";
+import { ProjectsGrid } from "@/features/Projects/components/ProjectsGrid";
+import { Toolbar } from "@/features/Projects/components/Toolbar";
+import type { ProjectSort } from "@/features/Projects/types/ProjectSort.type";
+import type { ProjectStatusFilter } from "@/features/Projects/types/ProjectStatusFilter.type";
 import { useProjects } from "@/hooks/useProjects";
-import { ProjectItem } from "@/features/Projects/components/ProjectItem";
-import { useMemo } from "react";
+import { useUsers } from "@/hooks/useUsers";
+
+import { Pagination } from "@/shared/components/Pagination";
+import { PROJECT_STATUS_LABEL } from "@/shared/types/ProjectStatus.type";
+
+import { useMemo, useState } from "react";
+
+export type TFilters = {
+  status: ProjectStatusFilter;
+  sortBy: ProjectSort;
+};
+const STATUS_OPTIONS: Array<TFilters["status"]> = [
+  "active",
+  "completed",
+  "archived",
+  "all",
+];
+const SORT_BY_OPTIONS: Array<TFilters["sortBy"]> = [
+  "newest",
+  "oldest",
+  "default",
+];
+const statusOptionsMapped = STATUS_OPTIONS.map((item) => ({
+  param: item,
+  label: item === "all" ? "По умолчанию" : PROJECT_STATUS_LABEL[item],
+}));
+const SORT_BY_LABELS: Record<TFilters["sortBy"], string> = {
+  default: "По умолчанию",
+  newest: "Сначала новые",
+  oldest: "Сначала старые",
+};
+const sortedOptionsMapped = SORT_BY_OPTIONS.map((item) => ({
+  param: item,
+  label: SORT_BY_LABELS[item],
+}));
 
 export const ProjectsPage = () => {
-  const { data: projects } = useProjects();
+  const [filters, setFilters] = useState<TFilters>({
+    status: "all",
+    sortBy: "default",
+  });
+  const [page, setPage] = useState<number>(1);
 
-  const filteredProjects = useMemo(() => {
-    if (!projects) return [];
-    return projects.filter((project) => project);
-  }, [projects]);
-  console.log(projects);
-  console.log(filteredProjects);
+  const { data: result, isLoading } = useProjects(
+    page,
+    9,
+    filters.status,
+    filters.sortBy,
+  );
+
+  const { data: users } = useUsers();
+  const projects: Project[] = result?.data || [];
+
+  const ownerMap = useMemo(() => {
+    if (!users) return {};
+
+    return users.reduce<Record<number, string>>((acc, user) => {
+      acc[user.id] = user.name;
+      return acc;
+    }, {});
+  }, [users]);
+
+  const activeLabelStatusFilter = useMemo(() => {
+    if (filters.status === "all") {
+      return "По умолчанию";
+    } else {
+      return PROJECT_STATUS_LABEL[filters.status];
+    }
+  }, [filters.status]);
+
+  const activeLabelSortBy = useMemo(() => {
+    if (filters.sortBy === "default") return "По умолчанию";
+    else if (filters.sortBy === "newest") return "Сначала новые";
+    else return "Сначала старые";
+  }, [filters.sortBy]);
+
+  const changeStatus = (newStatus: string): void => {
+    setFilters((prev) => ({
+      ...prev,
+      status: newStatus as TFilters["status"],
+    }));
+    setPage(1);
+  };
+
+  const changeSortBy = (newSortBy: string): void => {
+    setFilters((prev) => ({
+      ...prev,
+      sortBy: newSortBy as TFilters["sortBy"],
+    }));
+    setPage(1);
+  };
 
   return (
-    <div className="flex flex-col items-center gap-5 p-4 text-black dark:border-white dark:text-white">
-      <div className="flex min-w-3/4 justify-between border-b-2 border-gray-700 dark:border-gray-300">
-        <h3 className="">Projects</h3>
-        <button
-          onClick={() => {
-            alert("New Project clicked");
-          }}
-        >
-          + New Projects
-        </button>
-      </div>
-      <div>Здесь типо фильтры и прочая фигня</div>
-      <ul className="grid grid-cols-1 justify-center gap-3 md:grid-cols-2 lg:grid-cols-3">
-        {filteredProjects?.map((project) => (
-          <ProjectItem {...project} key={project.id} />
-        ))}
-      </ul>
-      <div>Здесь пагинация</div>
+    <div className="flex flex-col items-center p-4 text-black dark:border-white dark:text-white">
+      <Toolbar
+        activeSortByLabel={activeLabelSortBy}
+        activeStatusLabel={activeLabelStatusFilter}
+        changeStatusFilter={changeStatus}
+        changeSortByFilter={changeSortBy}
+        sortByOptions={sortedOptionsMapped}
+        statusOptions={statusOptionsMapped}
+      />
+      <ProjectsGrid
+        projects={projects || []}
+        isLoading={isLoading}
+        ownersNames={ownerMap}
+      />
+
+      {result?.pages !== 1 && (
+        <Pagination
+          goNext={() => setPage((prev) => prev + 1)}
+          goPrev={() => setPage((prev) => prev - 1)}
+          setPage={setPage}
+          totalPage={result?.pages || 1}
+          currentPage={page}
+        />
+      )}
     </div>
   );
 };

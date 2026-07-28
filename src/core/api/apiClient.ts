@@ -18,7 +18,7 @@ export type Project = {
   id: number;
   title: string;
   description: string;
-  status: "in-progress" | "review" | "done";
+  status: "active" | "completed" | "archived";
   ownerId: number;
   createdAt: string;
 };
@@ -33,4 +33,13 @@ export type Tag = {
   id: number;
   name: string;
   color: string;
+};
+export type ResponseByPagination<T> = {
+  first: number;
+  prev: number | null;
+  next: number | null;
+  last: number;
+  pages: number;
+  items: number;
+  data: T[];
 };
