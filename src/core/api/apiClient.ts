@@ -22,8 +22,9 @@ export type Project = {
   ownerId: number;
   createdAt: string;
 };
-export type Task = Project & {
+export type Task = Omit<Project, "status"> & {
   priority: "low" | "medium" | "high" | "critical";
+  status: "active" | "archived" | "review" | "completed";
   projectId: number;
   assigneeId: number;
   tagIds: number[];
@@ -33,13 +34,4 @@ export type Tag = {
   id: number;
   name: string;
   color: string;
-};
-export type ResponseByPagination<T> = {
-  first: number;
-  prev: number | null;
-  next: number | null;
-  last: number;
-  pages: number;
-  items: number;
-  data: T[];
 };

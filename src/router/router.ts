@@ -3,9 +3,10 @@ import { createBrowserRouter } from "react-router";
 import { ProjectsPage } from "../pages/ProjectsPage";
 
 import { DashBoard } from "@/features/DashBoard/DashBoard";
-import Layout from "@/pages/layout";
-import { InfoIndividProject } from "@/pages/InfoIndividProject";
+
+import { ProjectDetailPage } from "@/pages/ProjectDetailPage";
 import { TaskPage } from "@/pages/TaskPage";
+import Layout from "@/pages/Layout";
 
 export const router = createBrowserRouter([
   {
@@ -22,7 +23,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "projects/:projectId",
-        Component: InfoIndividProject,
+        Component: ProjectDetailPage,
       },
       {
         path: "tasks/:id",

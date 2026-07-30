@@ -14,6 +14,7 @@ export const TaskCard = (task: Task) => {
       initial={{ opacity: 0, translateY: 20 }}
       animate={{ opacity: 1, translateY: 0 }}
       transition={{ duration: 0.5, ease: "easeInOut" }}
+      whileHover={{ animationDuration: 0.2, translateY: -8 }}
       onClick={() => navigate(`/tasks/${task.id}`)}
     >
       <div className="flex justify-between">

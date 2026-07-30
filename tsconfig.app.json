@@ -14,7 +14,8 @@
       "@/api/*": ["./src/core/*"],
       "@/hooks/*": ["./src/hooks/*"],
       "@/assets/*": ["./src/assets/*"],
-      "@/providers/*": ["./src/providers/*"]
+      "@/providers/*": ["./src/providers/*"],
+      "@/shared/*": ["./src/shared/*"]
     },
     /* Bundler mode */
     "moduleResolution": "bundler",

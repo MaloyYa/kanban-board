@@ -4,33 +4,35 @@ type StatSectionType = {
   tasks: Task[];
 };
 export const StatSection = ({ tasks }: StatSectionType) => {
-  const inProgressTasks: Task[] = tasks.filter(
-    (task) => task.status === "in-progress",
+  const activeTasks: Task[] = tasks.filter((task) => task.status === "active");
+  const archivedTasks: Task[] = tasks.filter(
+    (task) => task.status === "archived",
   );
-  const reviewedTasks: Task[] = tasks.filter(
-    (task) => task.status === "review",
-  );
-  const creticalTasks: Task[] = tasks.filter(
-    (task) => task.priority == "critical",
+  const completedTasks: Task[] = tasks.filter(
+    (task) => task.status == "completed",
   );
 
   return (
     <section className="mb-10 grid grid-cols-1 gap-4 px-2 md:grid-cols-2 md:px-6 lg:grid-cols-4 lg:px-10">
-      <StatCard statCount={tasks.length} title="Total tasks" />
       <StatCard
-        statCount={inProgressTasks.length}
-        title="In progress"
+        statCount={tasks.length}
+        title="Total tasks"
+        isStaticWhiteText={false}
+      />
+      <StatCard
+        statCount={activeTasks.length}
+        title="Active"
         bgAccentColor="blue"
       />
       <StatCard
-        statCount={reviewedTasks.length}
-        title="Review"
+        statCount={archivedTasks.length}
+        title="Archived"
         bgAccentColor="yellow"
       />
       <StatCard
-        statCount={creticalTasks.length}
-        title="Critical"
-        bgAccentColor="red"
+        statCount={completedTasks.length}
+        title="Completed"
+        bgAccentColor="green"
       />
     </section>
   );

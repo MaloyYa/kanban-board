@@ -1,12 +1,27 @@
 @import "tailwindcss";
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
+html {
+  background-color: white;
+  transition: background-color 0.5s;
+}
+
+html[data-theme=dark] {
+  background-color: black;
+}
+
 #root {
+  background-color: white;
+  transition: background-color 0.5s;
   margin: 0 auto;
   width: 100%;
   max-width: 1440px;
   min-width: 100%;
   min-height: 100vh;
+}
+
+html[data-theme=dark] #root {
+  background-color: black;
 }
 
 

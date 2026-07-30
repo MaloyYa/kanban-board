@@ -27,7 +27,6 @@ export const getProjectsByPagination = async (
     `/projects?${searchParams.toString()}`,
   );
   return data;
-  //`/projects?_page=${page}&_per_page=${per_page}&status=${status}`
 };
 
 export const getProjectsById = async ({ id }: Pick<Project, "id">) => {

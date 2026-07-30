@@ -1,6 +1,6 @@
 import { useParams } from "react-router";
 
-export const InfoIndividProject = () => {
+export const ProjectDetailPage = () => {
   const params = useParams<{ projectId: string }>();
 
   return <div>InfoIndividProject {params.projectId}</div>;

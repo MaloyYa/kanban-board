@@ -1,14 +1,12 @@
-import { useClickOutside } from "@/hooks/useClickOutside";
+import { useClickOutside } from "@/shared/hooks/useClickOutside";
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { cn } from "@/lib/utils";
+import type { FilterOption } from "../types/FilterOption.type";
 
 type DropDownSortProps = {
   label: string;
-  options: Array<{
-    label: string;
-    param: string;
-  }>;
+  options: FilterOption[];
   onChange: (value: string) => void;
 };
 
@@ -29,9 +27,12 @@ export const DropDownSort = ({
   });
 
   return (
-    <div ref={dropDownRef} className="relative z-10 min-w-min cursor-pointer">
+    <div
+      ref={dropDownRef}
+      className="relative z-10 min-w-25 cursor-pointer text-base"
+    >
       <button
-        className="flex cursor-pointer gap-2 rounded-lg border border-black p-1 dark:border-white"
+        className="flex w-full cursor-pointer justify-center gap-2 rounded-lg border border-black p-1 dark:border-white"
         onClick={toggleDropdown}
       >
         <span className="mr-2">{label}</span>

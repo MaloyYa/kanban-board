@@ -1,5 +1,5 @@
 import { Button } from "@/shared/components/Button";
-import { DropDownSort } from "./DropDownSort";
+import { DropDownSort } from "@/shared/components/DropDownSort";
 type TOptions = {
   label: string;
   param: string;

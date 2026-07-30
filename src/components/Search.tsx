@@ -1,5 +1,5 @@
 import { useQueryStore } from "@/core/stores/queryStore";
-import { useDebounce } from "@/hooks/useDebounce";
+import { useDebounce } from "@/shared/hooks/useDebounce";
 import { useEffect } from "react";
 
 type SearchProps = {
