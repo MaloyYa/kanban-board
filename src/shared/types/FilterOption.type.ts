@@ -1,4 +1,4 @@
 export type FilterOption<T = string> = {
-  label: string;
-  param: T;
+    label: string;
+    param: T;
 };

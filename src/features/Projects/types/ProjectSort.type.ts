@@ -1,1 +1,1 @@
-export type ProjectSort = "newest" | "oldest" | "default";
+export type ProjectSort = 'newest' | 'oldest' | 'default';

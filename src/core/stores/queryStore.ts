@@ -1,11 +1,11 @@
-import { create } from "zustand";
+import { create } from 'zustand';
 
 type TQueryStore = {
-  query: string;
-  setQuery: (query: string) => void;
+    query: string;
+    setQuery: (query: string) => void;
 };
 
 export const useQueryStore = create<TQueryStore>((set) => ({
-  query: "",
-  setQuery: (query) => set({ query }),
+    query: '',
+    setQuery: (query) => set({ query }),
 }));

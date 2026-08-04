@@ -1,0 +1,58 @@
+import { useFormContext, type FieldPath } from 'react-hook-form';
+import type { TInputForm, TOutputForm } from './resolver/FormEditTaskScheme';
+import { Error } from './Error';
+
+import type { ComponentPropsWithoutRef } from 'react';
+
+type NativeProps = Omit<ComponentPropsWithoutRef<'input'>, 'type'> & Omit<ComponentPropsWithoutRef<'textarea'>, 'type'>;
+interface Props extends Partial<NativeProps> {
+    register: FieldPath<TInputForm>;
+    typeField: 'text' | 'number' | 'password' | 'email' | 'textarea' | 'date';
+    propName: string;
+    placeholder?: string;
+    error: string;
+}
+
+export const FormInput = ({
+    propName,
+    typeField,
+    placeholder,
+    register: enteredRegister,
+    error = '',
+    ...other
+}: Props) => {
+    const { register } = useFormContext<TInputForm, undefined, TOutputForm>();
+
+    if (typeField === 'textarea') {
+        return (
+            <div className="flex w-full flex-col">
+                <div className="flex items-center">
+                    <p className="flex-1">{propName}:</p>
+                    <textarea
+                        placeholder={placeholder}
+                        className="flex-2 resize-none rounded-md border border-white px-2 py-1 dark:border-black"
+                        {...other}
+                        {...register(enteredRegister)}
+                    />
+                </div>
+                {error && <Error message={error} />}
+            </div>
+        );
+    } else {
+        return (
+            <div className="flex w-full flex-col">
+                <div className="flex items-center">
+                    <p className="flex-1">{propName}:</p>
+                    <input
+                        type={typeField}
+                        className="flex-2 rounded-md border p-2 dark:border-black"
+                        placeholder={placeholder}
+                        {...register(enteredRegister)}
+                        {...other}
+                    />
+                </div>
+                {error && <Error message={error} />}
+            </div>
+        );
+    }
+};
