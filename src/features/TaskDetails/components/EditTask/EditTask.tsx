@@ -14,79 +14,104 @@ import { FormDropDown } from './FormDropDown';
 import { FormInput } from './FormInput';
 
 import { statusOptionsMapped, TASK_PRIORITY_LABELS } from '@/shared/types/StatusMaps.type';
-import { useQueryClient } from '@tanstack/react-query';
-import { useEffect, useMemo } from 'react';
+
+import { useMemo, useState } from 'react';
+import { useEditTask } from '@/hooks/useEditTask';
 
 type TEditTask = {
     initialTaskState: Omit<Task, 'projectId' | 'assigneeId' | 'assigneeId' | 'tagIds'>;
-
+    users: User[];
     initialUserId: number;
 };
-export const EditTask = ({
-    initialTaskState,
 
-    initialUserId,
-}: TEditTask) => {
+const formatDateForInput = (date: Date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+
+    return `${year}-${month}-${day}`;
+};
+
+const mappedPriority: FilterOption[] = Object.entries(TASK_PRIORITY_LABELS).map((task) => ({
+    label: task[1],
+    param: task[0],
+}));
+const statusMapped: FilterOption[] = statusOptionsMapped.filter((status) => status.param !== 'all');
+
+export const EditTask = ({ initialTaskState, users, initialUserId }: TEditTask) => {
     const refinedScheme = useMemo(() => {
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
         return EditFormScheme.superRefine((data, ctx) => {
-            if (data.dueDate < today) {
+            const initialDate = new Date(initialTaskState.dueDate);
+            initialDate.setHours(0, 0, 0, 0);
+
+            const currentDate = new Date(data.dueDate);
+            currentDate.setHours(0, 0, 0, 0);
+
+            if (currentDate.getTime() === initialDate.getTime()) {
+                return;
+            }
+
+            const createdAt = new Date(initialTaskState.createdAt);
+            createdAt.setHours(0, 0, 0, 0);
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            const minDate = createdAt > today ? createdAt : today;
+
+            if (currentDate < minDate) {
                 ctx.addIssue({
                     code: 'custom',
-                    message: 'Дата не должна быть раньше нынешнего дня!',
                     path: ['dueDate'],
+                    message: 'Дата дедлайна не может быть раньше даты создания задачи и сегодняшнего дня',
                 });
             }
         });
-    }, []);
+    }, [initialTaskState.createdAt, initialTaskState.dueDate]);
+    const [formkey, setFormKey] = useState<number>(0);
 
-    const queryClient = useQueryClient();
     const setIsOpen = useModalStore((state) => state.setOpen);
+    const defValues = useMemo(() => {
+        return {
+            description: initialTaskState.description,
+            priority: initialTaskState.priority,
+            dueDate: initialTaskState.dueDate ? formatDateForInput(new Date(initialTaskState.dueDate)) : '',
+            status: initialTaskState.status,
+            assigneeId: initialUserId,
+        };
+    }, [initialTaskState, initialUserId]);
 
-    const mappedPriority: FilterOption[] = Object.entries(TASK_PRIORITY_LABELS).map((task) => ({
-        label: task[1],
-        param: task[0],
-    }));
+    const methods = useForm<TInputForm, undefined, TOutputForm>({
+        resolver: zodResolver(refinedScheme),
+        defaultValues: defValues,
+        mode: 'onChange',
+    });
 
-    const users: User[] = queryClient.getQueryData(['users']) || [];
+    const { mutate } = useEditTask();
+
+    const {
+        handleSubmit,
+        control,
+        formState: { errors, isValid, isDirty },
+        reset,
+    } = methods;
 
     const mappedUsers: FilterOption<string | number>[] = users.map((user) => ({
         label: user.name,
         param: user.id,
     }));
 
-    const methods = useForm<TInputForm, undefined, TOutputForm>({
-        resolver: zodResolver(refinedScheme),
-        defaultValues: {
-            description: initialTaskState.description,
-            priority: initialTaskState.priority,
-            dueDate: initialTaskState.dueDate ? new Date(initialTaskState.dueDate).toISOString().slice(0, 10) : '',
-            status: initialTaskState.status,
-            assigneeId: initialUserId,
-        },
-        mode: 'onChange',
-    });
-
-    useEffect(() => {
-        methods.trigger().then((result) => {
-            console.log('trigger:', result);
-            console.log('errors:', methods.getFieldState('dueDate').error);
-            console.log('isValid:', methods.formState.isValid);
-        });
-    }, []);
-
-    const statusMapped: FilterOption[] = statusOptionsMapped.filter((status) => status.param !== 'all');
-
-    const {
-        handleSubmit,
-        control,
-        formState: { errors, isValid },
-    } = methods;
-
     const submitForm: SubmitHandler<TOutputForm> = (data) => {
-        console.log('Отправка данных:', data);
-        alert(data.dueDate);
+        mutate(
+            {
+                id: initialTaskState.id,
+                task: data,
+            },
+            {
+                onSuccess: () => alert('Success'),
+            },
+        );
+        console.log(data);
     };
 
     return (
@@ -94,6 +119,7 @@ export const EditTask = ({
             <form
                 onSubmit={handleSubmit(submitForm)}
                 className="flex min-w-2/5 flex-col items-center gap-2.5 rounded-lg bg-black p-3 text-white md:gap-5 dark:bg-white dark:text-black"
+                key={formkey}
             >
                 <Button
                     type="button"
@@ -112,6 +138,7 @@ export const EditTask = ({
                         control={control}
                         error={errors.priority && errors.priority.message}
                     />
+
                     <FormDropDown
                         dropdownOptions={statusMapped}
                         propName="Статус"
@@ -152,8 +179,17 @@ export const EditTask = ({
                 <p className="mb-11" />
 
                 <div className="flex w-full justify-around">
-                    <Button isDarkBg={true} type="submit" label="Применить изменения" disabled={!isValid} />
-                    <Button isDarkBg={true} type="button" onClick={() => methods.reset()} label="Сбросить изменения" />
+                    <Button isDarkBg={true} type="submit" label="Применить изменения" disabled={!isDirty || !isValid} />
+                    <Button
+                        isDarkBg
+                        type="button"
+                        onClick={() => {
+                            setFormKey((k) => k + 1);
+                            reset(defValues);
+                            console.log(methods.getValues());
+                        }}
+                        label="Сбросить изменения"
+                    />
                 </div>
             </form>
         </FormProvider>

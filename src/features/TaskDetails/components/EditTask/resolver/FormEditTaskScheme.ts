@@ -5,6 +5,7 @@ export const EditFormScheme = z.object({
     status: z.enum(['active', 'archived', 'review', 'completed']),
     description: z
         .string()
+        .trim()
         .min(1, { error: 'Описание не может быть пустым' })
         .max(200, { error: 'Описание задачи не более 200 символов' }),
     assigneeId: z.coerce.number({ error: 'Пользователь не выбран' }),

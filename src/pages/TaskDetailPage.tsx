@@ -51,6 +51,7 @@ export const TaskDetailPage = () => {
                     title: task?.title,
                 }}
                 initialUserId={task.assigneeId}
+                users={users}
             />,
         );
 

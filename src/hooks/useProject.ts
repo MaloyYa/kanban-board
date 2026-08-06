@@ -15,5 +15,6 @@ export const useProject = (param: number | string) => {
             }
         },
         enabled: !!param,
+        staleTime: 60_000 * 5,
     });
 };
