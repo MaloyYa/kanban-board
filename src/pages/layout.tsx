@@ -1,12 +1,14 @@
 import { Header } from '@/components/Header';
 import { Modal } from '@/shared/components/Modal';
+import { Toast } from '@/shared/components/Toast';
 import { Outlet } from 'react-router';
 
 const Layout = () => {
     return (
         <>
             <Header />
-            <main className="min-w-full bg-white dark:bg-black">
+            <main className="flex min-w-full flex-col items-center bg-white dark:bg-black">
+                <Toast />
                 <Outlet />
             </main>
             <Modal />

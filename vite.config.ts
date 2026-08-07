@@ -20,4 +20,9 @@ export default defineConfig({
             '@/shared': path.resolve(__dirname, './src/shared'),
         },
     },
+    server: {
+        watch: {
+            ignored: ['**/db.json5'],
+        },
+    },
 });

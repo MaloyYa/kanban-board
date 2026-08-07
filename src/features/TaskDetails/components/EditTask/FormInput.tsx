@@ -1,27 +1,27 @@
-import { Controller, useFormContext, type FieldPath } from 'react-hook-form';
-import type { TInputForm } from './resolver/FormEditTaskScheme';
-import { Error } from './Error';
+import { Controller, useFormContext, type FieldPath, type FieldValues } from 'react-hook-form';
+
+import { Error } from '@/shared/components/Error';
 
 import type { ComponentPropsWithoutRef } from 'react';
 
 type NativeProps = Omit<ComponentPropsWithoutRef<'input'>, 'type'> & Omit<ComponentPropsWithoutRef<'textarea'>, 'type'>;
-interface Props extends Partial<NativeProps> {
-    register: FieldPath<TInputForm>;
+interface Props<TFieldValues extends FieldValues> extends Partial<NativeProps> {
+    register: FieldPath<TFieldValues>;
     typeField: 'text' | 'number' | 'password' | 'email' | 'textarea' | 'date';
     propName: string;
     placeholder?: string;
-    error: string;
+    error?: string;
 }
 
-export const FormInput = ({
+export const FormInput = <TFieldValues extends FieldValues>({
     propName,
     typeField,
     placeholder,
     register: enteredRegister,
     error = '',
     ...other
-}: Props) => {
-    const { register, control } = useFormContext<TInputForm>();
+}: Props<TFieldValues>) => {
+    const { register, control } = useFormContext<TFieldValues>();
 
     if (typeField === 'textarea') {
         return (

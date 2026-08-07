@@ -1,18 +1,23 @@
 import { DropDown } from '@/shared/components/DropDown';
 import type { FilterOption } from '@/shared/types/FilterOption.type';
-import { Controller, type Control, type FieldPath } from 'react-hook-form';
-import { type TInputForm } from './resolver/FormEditTaskScheme';
-import { Error } from './Error';
+import { Controller, type Control, type FieldPath, type FieldValues } from 'react-hook-form';
+import { Error } from '@/shared/components/Error';
 
-type Props = {
-    register: FieldPath<TInputForm>;
+type Props<TFieldsValues extends FieldValues> = {
+    register: FieldPath<TFieldsValues>;
     propName: string;
-    control?: Control<TInputForm>;
+    control?: Control<TFieldsValues>;
     error?: string;
     dropdownOptions: FilterOption[];
 };
 
-export const FormDropDown = ({ dropdownOptions, register, control, propName, error }: Props) => {
+export const FormDropDown = <TFieldValues extends FieldValues>({
+    dropdownOptions,
+    register,
+    control,
+    propName,
+    error,
+}: Props<TFieldValues>) => {
     return (
         <div className="flex w-full items-start justify-between gap-4.5 self-start md:w-1/2">
             <p className="h-full align-middle text-base">{propName}:</p>
