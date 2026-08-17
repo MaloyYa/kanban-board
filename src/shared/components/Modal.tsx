@@ -32,6 +32,7 @@ export const Modal = () => {
                         initial="initial"
                         animate="animate"
                         exit="initial"
+                        className="w-full p-2 md:w-2/3"
                         transition={{ type: 'spring', duration: 0.3 }}
                         ref={overlayRef}
                     >

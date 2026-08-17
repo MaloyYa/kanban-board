@@ -1,7 +1,7 @@
 import { apiClient, type Comment } from '@/core/api/apiClient';
 import { useQuery } from '@tanstack/react-query';
 
-export const useComments = (taskId: number) =>
+export const useComments = (taskId: string) =>
     useQuery({
         queryKey: ['comments', taskId],
         queryFn: async () => {

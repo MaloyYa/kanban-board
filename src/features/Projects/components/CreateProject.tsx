@@ -11,7 +11,7 @@ import type { FilterOption } from '@/shared/types/FilterOption.type';
 import type { User } from '@/shared/types/User.type';
 
 import { FormDropDown } from '@/shared/components/FormDropDown';
-import { FormInput } from '@/features/TaskDetails/components/EditTask/FormInput';
+import { FormInput } from '@/shared/components/FormInput';
 import { useToastStore } from '@/core/stores/useToastStore';
 
 const createProjectScheme = z.object({

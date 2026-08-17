@@ -20,12 +20,12 @@ import { EditTask } from '@/features/TaskDetails/components/EditTask';
 
 export const TaskDetailPage = () => {
     const param = useParams<{ id: string }>();
-    const taskId = Number(param.id);
-    const { data: task } = useDetailTask(taskId);
+
+    const { data: task } = useDetailTask(param.id!);
     const { data: tags } = useTags();
-    const { data: user } = useUser(task?.assigneeId ?? '');
-    const { data: project } = useProject(task?.projectId ?? '');
-    const { data: comments } = useComments(taskId);
+    const { data: user } = useUser(task?.assigneeId ?? '', 'id');
+    const { data: project } = useProject(task?.projectId ?? '', 'id');
+    const { data: comments } = useComments(param.id!);
     const { data: users } = useUsers();
     const navigate = useNavigate();
     const { mutate } = useDeleteTask();
@@ -59,7 +59,7 @@ export const TaskDetailPage = () => {
     };
 
     const deleteTask = () => {
-        mutate(taskId, {
+        mutate(param.id!, {
             onSuccess: () => {
                 navigate(-1);
             },

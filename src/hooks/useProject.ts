@@ -1,12 +1,12 @@
 import { apiClient, type Project } from '@/core/api/apiClient';
 import { useQuery } from '@tanstack/react-query';
 
-export const useProject = (param: number | string) => {
+export const useProject = (param: number | string, nameParam: 'id' | 'title') => {
     return useQuery({
         queryKey: ['projects', param],
         queryFn: async () => {
-            const nameParam = typeof param === 'number' ? 'id' : 'title:include';
-            if (nameParam === 'title:include') {
+            const Param = nameParam === 'id' ? 'id' : 'title:include';
+            if (Param === 'title:include') {
                 const { data: project } = await apiClient.get<Project | null>(`/projects?${nameParam}=${param}`);
                 return project;
             } else {

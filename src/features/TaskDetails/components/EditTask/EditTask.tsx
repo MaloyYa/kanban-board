@@ -11,7 +11,7 @@ import { Button } from '@/shared/components/Button';
 
 import { EditFormScheme, type TInputForm, type TOutputForm } from './resolver/FormEditTaskScheme';
 import { FormDropDown } from '@/shared/components/FormDropDown';
-import { FormInput } from './FormInput';
+import { FormInput } from '../../../../shared/components/FormInput';
 
 import { statusOptionsMapped, TASK_PRIORITY_LABELS } from '@/shared/types/StatusMaps.type';
 
@@ -23,7 +23,7 @@ import { useQueryClient } from '@tanstack/react-query';
 type TEditTask = {
     initialTaskState: Omit<Task, 'projectId' | 'assigneeId' | 'assigneeId' | 'tagIds'>;
     users: User[];
-    initialUserId: number;
+    initialUserId: string;
 };
 
 const formatDateForInput = (date: Date) => {
@@ -133,8 +133,9 @@ export const EditTask = ({ initialTaskState, users, initialUserId }: TEditTask) 
                 key={formKey}
             >
                 <button
+                    type="button"
+                    className="block rotate-45 cursor-pointer self-end text-white dark:text-black"
                     onClick={() => setIsOpen(false)}
-                    className="block rotate-45 cursor-pointer self-end text-[80px] text-white transition-transform duration-300 hover:scale-120 dark:text-white"
                 >
                     <span className="text-[24px]">+</span>
                 </button>
@@ -197,7 +198,6 @@ export const EditTask = ({ initialTaskState, users, initialUserId }: TEditTask) 
                         onClick={() => {
                             setFormKey((k) => k + 1);
                             reset(defValues);
-                            console.log(methods.getValues());
                         }}
                         label="Сбросить изменения"
                     />

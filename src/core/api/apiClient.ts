@@ -15,30 +15,30 @@ apiClient.interceptors.response.use(
 );
 
 export type Project = {
-    id: number;
+    id: string;
     title: string;
     description: string;
     status: 'active' | 'completed' | 'archived';
-    ownerId: number;
+    ownerId: string;
     createdAt: string;
 };
 export type Task = Omit<Project, 'status' | 'ownerId'> & {
     priority: 'low' | 'medium' | 'high' | 'critical';
     status: 'active' | 'archived' | 'review' | 'completed';
-    projectId: number;
-    assigneeId: number;
-    tagIds: number[];
+    projectId: string;
+    assigneeId: string;
+    tagIds: (string | number)[];
     dueDate: string;
 };
 export type Tag = {
-    id: number;
+    id: string;
     name: string;
     color: string;
 };
 export type Comment = {
-    id: number;
-    taskId: number;
-    userId: number;
+    id: string;
+    taskId: string;
+    userId: string;
     text: string;
     createdAt: string;
 };

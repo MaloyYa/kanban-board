@@ -20,7 +20,7 @@ export const FormDropDown = <TFieldValues extends FieldValues>({
 }: Props<TFieldValues>) => {
     return (
         <div className="flex w-full items-start justify-between gap-4.5 self-start md:w-1/2">
-            <p className="h-full align-middle text-base">{propName}:</p>
+            <p className="h-full align-middle text-base font-semibold">{propName}:</p>
             <div className="flex flex-col">
                 <Controller
                     control={control}

@@ -31,7 +31,7 @@ export const FormInput = <TFieldValues extends FieldValues>({
                 render={({ field }) => (
                     <div className="flex w-full flex-col">
                         <div className="flex items-center">
-                            <p className="flex-1">{propName}:</p>
+                            <p className="flex-1 font-semibold">{propName}:</p>
                             <textarea
                                 value={field.value as string}
                                 placeholder={placeholder}
@@ -53,7 +53,7 @@ export const FormInput = <TFieldValues extends FieldValues>({
                 render={({ field }) => (
                     <div className="flex w-full flex-col">
                         <div className="flex items-center">
-                            <p className="flex-1">{propName}:</p>
+                            <p className="flex-1 font-semibold">{propName}:</p>
                             <input
                                 value={field.value as string}
                                 type={typeField}

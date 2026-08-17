@@ -4,7 +4,7 @@ import { useMutation } from '@tanstack/react-query';
 
 export const useEditTask = () => {
     return useMutation({
-        mutationFn: ({ id, task }: { id: number; task: TOutputForm }) =>
+        mutationFn: ({ id, task }: { id: string; task: TOutputForm }) =>
             apiClient.patch<TOutputForm>(`/tasks/${id}`, task),
     });
 };
